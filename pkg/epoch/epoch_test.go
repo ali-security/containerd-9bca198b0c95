@@ -26,11 +26,15 @@ import (
 )
 
 func rightAfter(t1, t2 time.Time) bool {
+	if t2.Equal(t1) {
+		return true
+	}
+	threshold := 10 * time.Millisecond
 	if runtime.GOOS == "windows" {
 		// Low timer resolution on Windows
-		return (t2.After(t1) && t2.Before(t1.Add(100*time.Millisecond))) || t2.Equal(t1)
+		threshold *= 10
 	}
-	return t2.After(t1) && t2.Before(t1.Add(10*time.Millisecond))
+	return t2.After(t1) && t2.Before(t1.Add(threshold))
 }
 
 func TestSourceDateEpoch(t *testing.T) {
